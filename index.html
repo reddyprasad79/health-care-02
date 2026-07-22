@@ -1,0 +1,1879 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthCare | Framework-free Healthcare Landing Page — Vanilla HTML, CSS &amp; JavaScript SPA Demo</title>
+    <meta
+      name="description"
+      content="HealthCare — a responsive healthcare landing page and portfolio demo: patient-first hero, services, doctors reel, booking UI, tabs, and contact. Built with semantic HTML5, CSS3, and vanilla JavaScript (no framework). Live demo by Arnob Mahmud."
+    />
+    <meta name="author" content="Arnob Mahmud" />
+    <meta name="keywords" content="HealthCare, healthcare website, landing page, vanilla JavaScript, HTML5, CSS3, responsive design, SPA, patient experience, medical UI, portfolio, Arnob Mahmud, frontend, accessibility, Remixicon, Fraunces, DM Sans" />
+    <meta name="theme-color" content="#0d9488" />
+    <link rel="canonical" href="https://healthcare-ui-3.vercel.app/" />
+    <link rel="author" href="https://www.arnobmahmud.com" />
+    <meta property="og:title" content="HealthCare | Framework-free Healthcare Landing Page Demo" />
+    <meta
+      property="og:description"
+      content="Modern responsive healthcare landing page: services, doctors, booking form, and vanilla JS routing. Educational portfolio project."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://healthcare-ui-3.vercel.app/" />
+    <meta property="og:site_name" content="HealthCare UI Demo" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:image"
+      content="https://healthcare-ui-3.vercel.app/public/hero/hero-1.jpg"
+    />
+    <meta property="og:image:alt" content="HealthCare landing page hero — caring medical environment" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HealthCare | Healthcare Landing Page Demo" />
+    <meta
+      name="twitter:description"
+      content="Framework-free healthcare UI: HTML, CSS, and vanilla JavaScript. Live on Vercel."
+    />
+    <meta
+      name="twitter:image"
+      content="https://healthcare-ui-3.vercel.app/public/hero/hero-1.jpg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "HealthCare — Healthcare Landing Page Demo",
+        "url": "https://healthcare-ui-3.vercel.app/",
+        "description": "Responsive healthcare landing page built with HTML5, CSS3, and vanilla JavaScript (educational SPA demo).",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Person",
+          "name": "Arnob Mahmud",
+          "url": "https://www.arnobmahmud.com",
+          "email": "contact@arnobmahmud.com"
+        }
+      }
+    </script>
+    <!-- Only favicon.ico here — a second rel=icon (e.g. PNG) makes many browsers pick PNG instead -->
+    <link
+      rel="icon"
+      href="./public/favicon.ico"
+      sizes="any"
+      type="image/x-icon"
+    />
+    <link
+      rel="preload"
+      href="/public/fonts/dm-sans-roman.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/public/fonts/fraunces-roman.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/public/hero/hero-1.jpg" as="image" />
+    <link rel="preload" href="/public/hero/hero-2.jpg" as="image" />
+    <link rel="prefetch" href="/public/hero/hero-3.jpg" as="image" />
+    <link rel="prefetch" href="/public/hero/hero-4.jpg" as="image" />
+    <link rel="prefetch" href="/public/hero/hero-5.jpg" as="image" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Skip link: keyboard users jump past repetitive navigation -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="max-w-9xl nav__bar" aria-label="Primary">
+        <a href="/" class="nav__logo" data-spa-link data-nav-link>
+          <img
+            src="/public/logo.png"
+            width="36"
+            height="36"
+            alt="HealthCare logo"
+            class="nav__logo-icon"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.classList.add('nav__logo-text--no-icon');
+            "
+          />
+          <span class="nav__logo-text"
+            ><span class="nav__logo-health">Health</span
+            ><span class="nav__logo-accent">Care</span></span
+          >
+        </a>
+
+        <ul class="nav__links nav__links--desktop">
+          <li>
+            <a href="/" data-spa-link data-nav-link>Home</a>
+          </li>
+          <li>
+            <a href="/services" data-spa-link data-nav-link>Services</a>
+          </li>
+          <li>
+            <a href="/about" data-spa-link data-nav-link>About</a>
+          </li>
+          <li>
+            <a href="/doctors" data-spa-link data-nav-link>Doctors</a>
+          </li>
+          <li>
+            <a href="/why" data-spa-link data-nav-link>Why us</a>
+          </li>
+          <li>
+            <a href="/resources" data-spa-link data-nav-link>Resources</a>
+          </li>
+          <li>
+            <a href="/contact" data-spa-link data-nav-link>Contact</a>
+          </li>
+        </ul>
+
+        <div class="nav__actions">
+          <div class="cta-shine-wrap cta-shine-wrap--header cta-shine-wrap--pill">
+            <a
+              href="/contact"
+              data-spa-link
+              class="btn btn--primary btn-ripple cta-shine-button"
+              >Contact us</a
+            >
+          </div>
+          <button
+            type="button"
+            class="nav__menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            data-mobile-nav-open
+          >
+            <i class="ri-menu-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile drawer: toggled via appState.mobileNavOpen in sidebar.js -->
+    <div class="drawer-backdrop" data-mobile-backdrop aria-hidden="true"></div>
+    <aside
+      id="mobile-drawer"
+      class="drawer"
+      data-mobile-drawer
+      aria-hidden="true"
+      aria-label="Mobile navigation"
+    >
+      <div class="drawer__head max-w-9xl">
+        <span class="drawer__title">Menu</span>
+        <button
+          type="button"
+          class="drawer__close"
+          aria-label="Close menu"
+          data-mobile-nav-close
+        >
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="drawer__nav max-w-9xl" aria-label="Mobile">
+        <a href="/" data-spa-link data-nav-link>Home</a>
+        <a href="/services" data-spa-link data-nav-link>Services</a>
+        <a href="/about" data-spa-link data-nav-link>About</a>
+        <a href="/doctors" data-spa-link data-nav-link>Doctors</a>
+        <a href="/why" data-spa-link data-nav-link>Why us</a>
+        <a href="/resources" data-spa-link data-nav-link>Resources</a>
+        <a href="/contact" data-spa-link data-nav-link>Contact</a>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <!-- Hero: background image from Unsplash; parallax layer optional -->
+      <header class="hero" data-hero id="home">
+        <!-- Two layers crossfade in main.js — smoother than swapping one CSS variable -->
+        <div class="hero__media" aria-hidden="true">
+          <div class="hero__bg-layer" data-hero-bg-layer></div>
+          <div class="hero__bg-layer" data-hero-bg-layer></div>
+        </div>
+        <div
+          class="hero__parallax"
+          data-parallax-layer
+          aria-hidden="true"
+        ></div>
+        <div class="max-w-9xl hero__inner">
+          <div class="hero__content">
+            <div class="hero__stack">
+              <p class="badge badge--hero">Patient-first care</p>
+              <p class="badge badge--hero">24/7 support</p>
+              <p class="badge badge--hero">Trusted specialists</p>
+              <h1>Providing an exceptional patient experience</h1>
+              <p class="hero__lead">
+                Welcome — where compassionate care, modern facilities, and clear
+                communication meet. We are dedicated to your well-being with a
+                calm, respectful visit every time.
+              </p>
+              <div class="hero__cta-row">
+                <div class="cta-shine-wrap">
+                  <a
+                    href="/services"
+                    data-spa-link
+                    class="btn btn--primary btn-ripple cta-shine-button"
+                    >See services</a
+                  >
+                </div>
+                <div class="cta-shine-wrap">
+                  <a
+                    href="/about"
+                    data-spa-link
+                    class="btn btn--ghost btn-ripple cta-shine-button"
+                    >About us</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__form-card">
+            <form class="book-form" action="#" method="get">
+              <div class="book-form__intro">
+                <h2 class="book-form__title">
+                  Book now for a free consultation
+                </h2>
+                <p class="book-form__subtitle">
+                  Quick scheduling in under a minute with our with best
+                  available doctors.
+                </p>
+              </div>
+              <div class="book-form__field">
+                <label class="sr-only" for="fn">First name</label>
+                <input
+                  id="fn"
+                  name="firstName"
+                  type="text"
+                  placeholder="First name"
+                  autocomplete="given-name"
+                />
+              </div>
+              <div class="book-form__field">
+                <label class="sr-only" for="ln">Last name</label>
+                <input
+                  id="ln"
+                  name="lastName"
+                  type="text"
+                  placeholder="Last name"
+                  autocomplete="family-name"
+                />
+              </div>
+              <div class="book-form__field">
+                <label class="sr-only" for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Email"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="book-form__field">
+                <label class="sr-only" for="phone">Phone</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="Phone number"
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="cta-shine-wrap">
+                <button
+                  type="submit"
+                  class="btn btn--secondary btn-ripple cta-shine-button form__btn"
+                >
+                  <i class="ri-calendar-check-line" aria-hidden="true"></i>
+                  Book appointment
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quick stats: reinforces trust; numbers are illustrative for the demo -->
+      <section
+        class="section section--stats max-w-9xl"
+        aria-label="Highlights"
+        data-reveal-stagger="90"
+      >
+        <article class="stat-card stat-card--sky">
+          <div class="stat-card__meta">
+            <span class="stat-card__state stat-card__state--sky">Low wait</span>
+            <i
+              class="ri-timer-flash-line stat-card__icon"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="stat-card__label">Avg. wait time</p>
+          <p class="stat-card__value">12 min</p>
+          <p class="stat-card__hint">Goal: keep visits moving smoothly.</p>
+        </article>
+        <article class="stat-card stat-card--emerald">
+          <div class="stat-card__meta">
+            <span class="stat-card__state stat-card__state--emerald"
+              >Top rated</span
+            >
+            <i
+              class="ri-heart-pulse-line stat-card__icon"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="stat-card__label">Patient satisfaction</p>
+          <p class="stat-card__value">4.9 / 5</p>
+          <p class="stat-card__hint">From post-visit surveys.</p>
+        </article>
+        <article class="stat-card stat-card--amber">
+          <div class="stat-card__meta">
+            <span class="stat-card__state stat-card__state--amber"
+              >High demand</span
+            >
+            <i
+              class="ri-calendar-check-line stat-card__icon"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="stat-card__label">Same-week visits</p>
+          <p class="stat-card__value">380+</p>
+          <p class="stat-card__hint">Illustrative weekly capacity.</p>
+        </article>
+        <article class="stat-card stat-card--violet">
+          <div class="stat-card__meta">
+            <span class="stat-card__state stat-card__state--violet"
+              >Verified</span
+            >
+            <i
+              class="ri-stethoscope-line stat-card__icon"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="stat-card__label">Specialists on staff</p>
+          <p class="stat-card__value">50+</p>
+          <p class="stat-card__hint">Board-certified across key departments.</p>
+        </article>
+      </section>
+
+      <section class="section max-w-9xl" id="service">
+        <div class="section__head section__head--service reveal">
+          <h2 class="section__title">Our special services</h2>
+          <div class="section__head__row">
+            <p class="section__subtitle section__subtitle--service">
+              Beyond providing medical care, we tailor services to your needs
+              with clear explanations and coordinated follow-up.
+            </p>
+            <button
+              type="button"
+              class="btn btn--outline btn-ripple service__btn"
+              data-service-open="contact"
+            >
+              <span class="service__btn-label">
+                <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                Ask a service
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="service__grid" data-reveal-stagger="95">
+          <article class="service__card glass-card">
+            <span class="service__icon" aria-hidden="true"
+              ><i class="ri-microscope-line"></i
+            ></span>
+            <span class="service__badge service__badge--sky"
+              >Lab certified</span
+            >
+            <h3>Laboratory tests</h3>
+            <p>
+              Accurate diagnostics and swift results with careful sample
+              handling and reporting you can understand.
+            </p>
+            <button
+              type="button"
+              class="service__link service__link--btn btn-ripple"
+              data-service-open="lab"
+            >
+              Learn more
+            </button>
+          </article>
+          <article class="service__card glass-card">
+            <span class="service__icon" aria-hidden="true"
+              ><i class="ri-mental-health-line"></i
+            ></span>
+            <span class="service__badge service__badge--emerald"
+              >Preventive care</span
+            >
+            <h3>Health checks</h3>
+            <p>
+              Preventive assessments help you stay ahead of issues with
+              practical lifestyle guidance.
+            </p>
+            <button
+              type="button"
+              class="service__link service__link--btn btn-ripple"
+              data-service-open="checks"
+            >
+              Learn more
+            </button>
+          </article>
+          <article class="service__card glass-card">
+            <span class="service__icon" aria-hidden="true"
+              ><i class="ri-medicine-bottle-line"></i
+            ></span>
+            <span class="service__badge service__badge--amber"
+              >Full-service oral care</span
+            >
+            <h3>General dentistry</h3>
+            <p>
+              Comprehensive oral care to keep your smile healthy — routine
+              cleanings to restorative options.
+            </p>
+            <button
+              type="button"
+              class="service__link service__link--btn btn-ripple"
+              data-service-open="dentistry"
+            >
+              Learn more
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tabs: tablist pattern initialized in tabs.js -->
+      <section
+        class="section section--tabs max-w-9xl"
+        aria-labelledby="tabs-heading"
+      >
+        <div data-reveal-stagger="75" data-tabs-carousel>
+          <h2 id="tabs-heading" class="section__title">
+            Plans &amp; information
+          </h2>
+          <p class="section__subtitle section__subtitle--tabs">
+            Explore what we offer, how billing works with your plan, and answers
+            to common questions—all in one place.
+          </p>
+          <div
+            class="tabs"
+            role="tablist"
+            aria-label="Services insurance and FAQ"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-svc"
+              aria-selected="true"
+              aria-controls="panel-svc"
+            >
+              <span class="tabs__tab-label">
+                <i class="ri-service-line" aria-hidden="true"></i>
+                Services
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-ins"
+              aria-selected="false"
+              aria-controls="panel-ins"
+              tabindex="-1"
+            >
+              <span class="tabs__tab-label">
+                <i class="ri-shield-check-line" aria-hidden="true"></i>
+                Insurance
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-faq"
+              aria-selected="false"
+              aria-controls="panel-faq"
+              tabindex="-1"
+            >
+              <span class="tabs__tab-label">
+                <i class="ri-question-answer-line" aria-hidden="true"></i>
+                FAQ
+              </span>
+            </button>
+          </div>
+          <div class="tab-panels" data-tab-panels>
+            <div
+              id="panel-svc"
+              role="tabpanel"
+              aria-labelledby="tab-svc"
+              class="tab-panel tab-panel--active"
+            >
+              <p data-tab-line>
+                Primary care, diagnostics, and specialty referrals are
+                coordinated through one chart so your story is not repeated room
+                to room.
+              </p>
+              <p data-tab-line>
+                Care teams use shared records and structured handoffs so
+                follow-up plans stay clear after every visit.
+              </p>
+              <p data-tab-line>
+                Chronic-condition programs, medication reviews, and preventive
+                screenings are scheduled on a timeline that fits your goals—not
+                a one-size-fits-all checklist.
+              </p>
+              <p data-tab-line>
+                When you need a specialist, we help coordinate timing, share
+                records securely, and loop results back to your primary team so
+                nothing falls between the cracks.
+              </p>
+              <ul class="tab-panel__list">
+                <li data-tab-line>
+                  Same-day acute visits when capacity allows
+                </li>
+                <li data-tab-line>Secure messaging for non-urgent questions</li>
+                <li data-tab-line>After-visit summaries in plain language</li>
+                <li data-tab-line>
+                  Video and phone visits when appropriate for follow-up and
+                  medication checks
+                </li>
+                <li data-tab-line>
+                  Care navigation for imaging, labs, and referrals with clear
+                  prep instructions
+                </li>
+                <li data-tab-line>
+                  Evening and weekend options for select services—ask when you
+                  book
+                </li>
+              </ul>
+            </div>
+            <div
+              id="panel-ins"
+              role="tabpanel"
+              aria-labelledby="tab-ins"
+              class="tab-panel"
+              hidden
+            >
+              <p data-tab-line>
+                We work with many major insurance plans. Please bring your
+                member ID card and a photo ID to every visit so we can verify
+                coverage at check-in.
+              </p>
+              <p data-tab-line>
+                For planned or elective procedures, we can often provide a
+                good-faith estimate of expected costs—including your deductible,
+                copay, or coinsurance—before you schedule.
+              </p>
+              <p data-tab-line>
+                If your plan requires an authorization or referral from a
+                primary care physician, arrange that before specialty
+                appointments to avoid delays or unexpected charges.
+              </p>
+              <p data-tab-line>
+                HSA, FSA, and HRA accounts can often be used for eligible
+                copays, deductibles, and qualified expenses—keep your card handy
+                and save receipts as your plan requires.
+              </p>
+              <p data-tab-line>
+                Claims are filed electronically in most cases; if your insurer
+                requests additional information, responding promptly helps avoid
+                balance surprises on your statement.
+              </p>
+              <ul class="tab-panel__list tab-panel__list--ins">
+                <li data-tab-line>
+                  Out-of-network benefits may still apply; ask us to review your
+                  plan details with you.
+                </li>
+                <li data-tab-line>
+                  Flexible payment options may be available for balances after
+                  insurance processing.
+                </li>
+                <li data-tab-line>
+                  Price estimates are based on information available at the time
+                  of request; final amounts depend on how your claim is
+                  processed.
+                </li>
+                <li data-tab-line>
+                  Workers’ compensation and auto-injury visits need correct
+                  claim or case details at check-in—bring any paperwork you
+                  have.
+                </li>
+              </ul>
+              <p class="tab-panel__note" data-tab-line>
+                Coverage and benefits vary by plan. For the most accurate
+                information, confirm specifics with your carrier or employer
+                benefits office.
+              </p>
+            </div>
+            <div
+              id="panel-faq"
+              role="tabpanel"
+              aria-labelledby="tab-faq"
+              class="tab-panel"
+              hidden
+            >
+              <p class="tab-panel__faq-intro" data-tab-line>
+                Quick answers to topics patients ask about most. For anything
+                urgent, call your care team or seek emergency care as
+                appropriate.
+              </p>
+              <details class="faq-item" data-tab-line>
+                <summary>How do I reschedule?</summary>
+                <p>
+                  Call the number on your appointment confirmation or use the
+                  patient portal link in your email. Giving at least 24 hours’
+                  notice helps us offer the time to someone else who needs care.
+                </p>
+              </details>
+              <details class="faq-item" data-tab-line>
+                <summary>What should I bring to my first visit?</summary>
+                <p>
+                  Bring your insurance card, photo ID, a list of current
+                  medications and doses, and any recent test results or records
+                  from other providers you’d like us to review.
+                </p>
+              </details>
+              <details class="faq-item" data-tab-line>
+                <summary>How do refills and prescriptions work?</summary>
+                <p>
+                  Refill requests are reviewed during business hours. Allow a
+                  few days for processing; controlled substances may require an
+                  in-person or telehealth visit per policy and law.
+                </p>
+              </details>
+              <details class="faq-item" data-tab-line>
+                <summary>How does billing work after my visit?</summary>
+                <p>
+                  We submit claims to your insurer first. You may receive an
+                  explanation of benefits (EOB) from them, then a statement from
+                  us for any patient responsibility. Questions? Contact our
+                  billing office using the number on your statement.
+                </p>
+              </details>
+              <details class="faq-item" data-tab-line>
+                <summary>Are telehealth visits available?</summary>
+                <p>
+                  Many follow-ups and consults can be done by video or phone
+                  when clinically appropriate. Ask when you schedule—we’ll
+                  confirm whether your visit type and insurance qualify.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section max-w-9xl about__layout"
+        id="about"
+        data-reveal-stagger="100"
+      >
+        <div class="about__content">
+          <h2 class="section__title">About us</h2>
+          <p class="section__subtitle section__subtitle--about">
+            Patient-first care, clear communication, and practical guidance for
+            healthier everyday decisions.
+          </p>
+          <p>
+            Welcome to our healthcare site — a reliable place for clear health
+            information and trustworthy care. We promote wellness with resources
+            that respect your time and intelligence.
+          </p>
+          <p>
+            Explore articles and guides from prevention to recovery. Our content
+            is written to educate and support informed choices — not to replace
+            advice from your clinician.
+          </p>
+          <p>
+            Small, sustainable habits often matter most; we are here to guide
+            you toward a healthier, happier routine.
+          </p>
+          <div class="badge-row">
+            <span class="service__badge service__badge--emerald"
+              >Accredited lab</span
+            >
+            <span class="service__badge service__badge--teal"
+              >24/7 phone triage</span
+            >
+            <span class="service__badge service__badge--amber"
+              >Family friendly</span
+            >
+          </div>
+        </div>
+        <div class="about__image section-media-frame">
+          <img
+            class="safe-img rounded-img"
+            data-safe-src="/public/hero/hero-3.jpg"
+            src="/public/hero/hero-3.jpg"
+            alt="Clinician reviewing notes with a patient"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      <section
+        class="section max-w-9xl why__layout"
+        id="blog"
+        data-reveal-stagger="100"
+      >
+        <div class="why__image section-media-frame">
+          <img
+            class="safe-img rounded-img"
+            data-safe-src="/public/hero/hero-4.jpg"
+            src="/public/hero/hero-4.jpg"
+            alt="Modern hospital corridor"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="why__content">
+          <h2 class="section__title">Why choose us</h2>
+          <p class="section__subtitle section__subtitle--about">
+            Consistent quality standards, transparent updates, and coordinated
+            support from first visit to recovery.
+          </p>
+          <p>
+            Our team of trained professionals focuses on respectful, safe care
+            and clear communication at every step.
+          </p>
+          <div class="badge-row">
+            <span class="service__badge service__badge--sky"
+              >Trusted clinicians</span
+            >
+            <span class="service__badge service__badge--emerald"
+              >Care coordination</span
+            >
+            <span class="service__badge service__badge--teal"
+              >Transparent updates</span
+            >
+          </div>
+          <div class="why__grid">
+            <article class="why__item glass-panel">
+              <span class="why__icon" aria-hidden="true"
+                ><i class="ri-hand-heart-line"></i
+              ></span>
+              <div>
+                <h3>Intensive care</h3>
+                <p>
+                  Advanced monitoring and a dedicated team when minutes matter
+                  most.
+                </p>
+              </div>
+            </article>
+            <article class="why__item glass-panel">
+              <span class="why__icon" aria-hidden="true"
+                ><i class="ri-truck-line"></i
+              ></span>
+              <div>
+                <h3>Ambulance support</h3>
+                <p>
+                  Coordinated transport options where available — demo
+                  storytelling for this UI lab.
+                </p>
+              </div>
+            </article>
+            <article class="why__item glass-panel">
+              <span class="why__icon" aria-hidden="true"
+                ><i class="ri-hospital-line"></i
+              ></span>
+              <div>
+                <h3>Medical &amp; surgical</h3>
+                <p>
+                  From outpatient procedures to inpatient pathways, we emphasize
+                  recovery planning.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison table: semantic table + scoped styles in styles.css -->
+      <section class="section max-w-9xl" aria-labelledby="compare-heading">
+        <div data-reveal-stagger="85">
+          <h2 id="compare-heading" class="section__title">Care tiers</h2>
+          <p class="compare__kicker">Compare plans at a glance</p>
+          <div class="badge-row compare__badges">
+            <span class="service__badge service__badge--sky"
+              ><i class="ri-bar-chart-box-line" aria-hidden="true"></i>
+              Side-by-side overview</span
+            >
+            <span class="service__badge service__badge--emerald"
+              ><i class="ri-shield-check-line" aria-hidden="true"></i> Coverage
+              clarity</span
+            >
+            <span class="service__badge service__badge--teal"
+              ><i class="ri-time-line" aria-hidden="true"></i> Wait-time
+              guidance</span
+            >
+          </div>
+          <p class="section__subtitle">
+            Review appointment timelines, virtual-care access, and care
+            coordination support so you can choose the tier that fits your
+            medical needs, schedule, and preferred level of follow-up.
+          </p>
+          <div class="table-wrap glass-panel">
+            <table class="compare-table">
+              <caption class="sr-only">
+                Comparison of visit types
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Standard</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Concierge</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Booking window</th>
+                  <td>2–3 weeks</td>
+                  <td>3–5 days</td>
+                  <td>Same week</td>
+                </tr>
+                <tr>
+                  <th scope="row">Telehealth</th>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Care navigator</th>
+                  <td>—</td>
+                  <td>Optional</td>
+                  <td>Dedicated</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--doctors max-w-9xl" id="pages">
+        <div class="section__head reveal" data-reveal-stagger="90">
+          <div>
+            <h2 class="section__title">Our doctors</h2>
+            <p class="section__subtitle">
+              Meet the clinicians behind your care — same-day context, shared
+              decisions, and follow-up you can actually use.
+            </p>
+            <div class="doctors__badges">
+              <span class="service__badge service__badge--sky"
+                ><i class="ri-heart-pulse-line" aria-hidden="true"></i>
+                Heart &amp; vascular</span
+              >
+              <span class="service__badge service__badge--violet"
+                ><i class="ri-brain-line" aria-hidden="true"></i> Neuro &amp;
+                spine</span
+              >
+              <span class="service__badge service__badge--emerald"
+                ><i class="ri-stethoscope-line" aria-hidden="true"></i> Primary
+                &amp; family</span
+              >
+              <span class="service__badge service__badge--teal"
+                ><i class="ri-user-smile-line" aria-hidden="true"></i> Skin
+                &amp; surgery</span
+              >
+            </div>
+          </div>
+          <div class="doctors__toolbar">
+            <div class="dropdown" data-dropdown-root>
+              <button
+                type="button"
+                class="dropdown__toggle btn btn--outline btn-ripple"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                data-dropdown-toggle
+              >
+                <span data-dropdown-label>All departments</span>
+                <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+              </button>
+              <ul
+                class="dropdown__menu glass-panel"
+                role="listbox"
+                hidden
+                data-dropdown-menu
+              >
+                <li>
+                  <button type="button" data-department-value="all">
+                    All departments
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="cardiology">
+                    Cardiology
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="neurology">
+                    Neurology
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="dermatology">
+                    Dermatology
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="internal-medicine">
+                    Internal medicine
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="orthopedics">
+                    Orthopedics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="family-medicine">
+                    Family medicine
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="pediatrics">
+                    Pediatrics
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-department-value="general-surgery">
+                    General surgery
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="doctors__nav-btns">
+              <button
+                type="button"
+                class="icon-btn btn-ripple"
+                aria-label="Scroll doctors left"
+                data-doctors-prev
+              >
+                <i class="ri-arrow-left-line" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="icon-btn btn-ripple"
+                aria-label="Scroll doctors right"
+                data-doctors-next
+              >
+                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="doctors__reel-hint reveal">
+          <i class="ri-movie-2-line" aria-hidden="true"></i>
+          Trending-style reel — pauses on hover. Click a card for full profile.
+        </p>
+        <div class="doctors__viewport reveal" data-doctors-viewport>
+          <div class="doctors__track" data-doctors-track>
+            <div class="doctors__ribbon" data-doctors-ribbon="a">
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="emily"
+                data-department="cardiology"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Emily Smith, cardiologist"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-1.jpg"
+                    src="/public/assets/doctor-1.jpg"
+                    alt="Dr. Emily Smith"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Emily Smith</h3>
+                <p>Cardiologist</p>
+                <span class="service__badge service__badge--sky doctors__badge"
+                  >Heart health</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="james"
+                data-department="neurology"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. James Anderson, neurosurgeon"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-2.jpg"
+                    src="/public/assets/doctor-2.jpg"
+                    alt="Dr. James Anderson"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. James Anderson</h3>
+                <p>Neurosurgeon</p>
+                <span
+                  class="service__badge service__badge--violet doctors__badge"
+                  >Brain &amp; spine</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="michael"
+                data-department="dermatology"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Michael Lee, dermatologist"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-3.jpg"
+                    src="/public/assets/doctor-3.jpg"
+                    alt="Dr. Michael Lee"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Michael Lee</h3>
+                <p>Dermatologist</p>
+                <span
+                  class="service__badge service__badge--emerald doctors__badge"
+                  >Skin care</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="sarah"
+                data-department="internal-medicine"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Sarah Chen, internal medicine"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/about.jpg"
+                    src="/public/assets/about.jpg"
+                    alt="Dr. Sarah Chen"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Sarah Chen</h3>
+                <p>Internal medicine</p>
+                <span class="service__badge service__badge--teal doctors__badge"
+                  >Adult primary care</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="david"
+                data-department="orthopedics"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. David Okonkwo, orthopedics"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/choose-us.jpg"
+                    src="/public/assets/choose-us.jpg"
+                    alt="Dr. David Okonkwo"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. David Okonkwo</h3>
+                <p>Orthopedic surgeon</p>
+                <span
+                  class="service__badge service__badge--amber doctors__badge"
+                  >Sports &amp; joints</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="priya"
+                data-department="family-medicine"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Priya Nair, family medicine"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-1.jpg"
+                    src="/public/assets/doctor-1.jpg"
+                    alt="Dr. Priya Nair"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Priya Nair</h3>
+                <p>Family medicine</p>
+                <span class="service__badge service__badge--sky doctors__badge"
+                  >All ages</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="ana"
+                data-department="pediatrics"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Ana Ruiz, pediatrics"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-2.jpg"
+                    src="/public/assets/doctor-2.jpg"
+                    alt="Dr. Ana Ruiz"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Ana Ruiz</h3>
+                <p>Pediatrician</p>
+                <span
+                  class="service__badge service__badge--emerald doctors__badge"
+                  >Kids &amp; teens</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="tom"
+                data-department="general-surgery"
+                role="button"
+                tabindex="0"
+                aria-label="View profile for Dr. Tom Walsh, general surgery"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-3.jpg"
+                    src="/public/assets/doctor-3.jpg"
+                    alt="Dr. Tom Walsh"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Tom Walsh</h3>
+                <p>General surgeon</p>
+                <span
+                  class="service__badge service__badge--violet doctors__badge"
+                  >Procedures</span
+                >
+              </article>
+            </div>
+            <div
+              class="doctors__ribbon doctors__ribbon--clone"
+              data-doctors-ribbon="b"
+              aria-hidden="true"
+            >
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="emily"
+                data-department="cardiology"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-1.jpg"
+                    src="/public/assets/doctor-1.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Emily Smith</h3>
+                <p>Cardiologist</p>
+                <span class="service__badge service__badge--sky doctors__badge"
+                  >Heart health</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="james"
+                data-department="neurology"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-2.jpg"
+                    src="/public/assets/doctor-2.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. James Anderson</h3>
+                <p>Neurosurgeon</p>
+                <span
+                  class="service__badge service__badge--violet doctors__badge"
+                  >Brain &amp; spine</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="michael"
+                data-department="dermatology"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-3.jpg"
+                    src="/public/assets/doctor-3.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Michael Lee</h3>
+                <p>Dermatologist</p>
+                <span
+                  class="service__badge service__badge--emerald doctors__badge"
+                  >Skin care</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="sarah"
+                data-department="internal-medicine"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/about.jpg"
+                    src="/public/assets/about.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Sarah Chen</h3>
+                <p>Internal medicine</p>
+                <span class="service__badge service__badge--teal doctors__badge"
+                  >Adult primary care</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="david"
+                data-department="orthopedics"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/choose-us.jpg"
+                    src="/public/assets/choose-us.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. David Okonkwo</h3>
+                <p>Orthopedic surgeon</p>
+                <span
+                  class="service__badge service__badge--amber doctors__badge"
+                  >Sports &amp; joints</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="priya"
+                data-department="family-medicine"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-1.jpg"
+                    src="/public/assets/doctor-1.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Priya Nair</h3>
+                <p>Family medicine</p>
+                <span class="service__badge service__badge--sky doctors__badge"
+                  >All ages</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="ana"
+                data-department="pediatrics"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-2.jpg"
+                    src="/public/assets/doctor-2.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Ana Ruiz</h3>
+                <p>Pediatrician</p>
+                <span
+                  class="service__badge service__badge--emerald doctors__badge"
+                  >Kids &amp; teens</span
+                >
+              </article>
+              <article
+                class="doctors__card glass-card"
+                data-doctor-card
+                data-doctor-open="tom"
+                data-department="general-surgery"
+                role="button"
+                tabindex="-1"
+              >
+                <div class="doctors__card__image">
+                  <img
+                    class="safe-img"
+                    data-safe-src="/public/assets/doctor-3.jpg"
+                    src="/public/assets/doctor-3.jpg"
+                    alt=""
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                  />
+                  <div class="doctors__socials" aria-hidden="true">
+                    <span><i class="ri-instagram-line"></i></span>
+                    <span><i class="ri-facebook-fill"></i></span>
+                    <span><i class="ri-twitter-line"></i></span>
+                  </div>
+                </div>
+                <h3>Dr. Tom Walsh</h3>
+                <p>General surgeon</p>
+                <span
+                  class="service__badge service__badge--violet doctors__badge"
+                  >Procedures</span
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section max-w-9xl resources" id="resources">
+        <div class="resources__grid" data-reveal-stagger="85">
+          <div
+            class="resources__col resources__col--text"
+            data-resources-lines
+          >
+            <h2 class="section__title">Patient resources</h2>
+            <div class="resources__anim-panel">
+              <p class="section__subtitle resources__lead" data-tab-line>
+                Everything you need before you walk in—forms, prep checklists,
+                and portal shortcuts—organized so you spend less time guessing
+                and more time on care.
+              </p>
+              <ul class="resources__item-list">
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-file-pdf-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--sky"
+                        ><i class="ri-download-2-line" aria-hidden="true"></i>
+                        PDF</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">New patient packet</h3>
+                      <p class="resources__item__sub">
+                        Registration, medical history, and consent in one
+                        download—plus a short “what to bring” list (ID, insurance
+                        card, current meds) so check-in stays under ten minutes.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-restaurant-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--amber"
+                        ><i class="ri-lightbulb-line" aria-hidden="true"></i>
+                        Tip</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">
+                        Fasting &amp; lab prep
+                      </h3>
+                      <p class="resources__item__sub">
+                        Clear fasting windows by test type, hydration guidance,
+                        and when to pause supplements—written in plain language
+                        so you’re not second-guessing the night before.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-dashboard-3-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--emerald"
+                        ><i class="ri-lock-unlock-line" aria-hidden="true"></i>
+                        Portal</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">
+                        Labs &amp; visit summaries
+                      </h3>
+                      <p class="resources__item__sub">
+                        Secure portal walkthrough: how to view results, turn on
+                        notifications, share records with a specialist, and find
+                        after-visit instructions when you need them on the go.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-video-chat-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--teal"
+                        ><i class="ri-live-line" aria-hidden="true"></i>
+                        Video</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">
+                        Telehealth visit prep
+                      </h3>
+                      <p class="resources__item__sub">
+                        Camera, lighting, and privacy tips; how to upload home
+                        readings; what to keep nearby during the call; and how
+                        we handle prescriptions or referrals after a virtual
+                        visit.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-bill-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--violet"
+                        ><i class="ri-wallet-3-line" aria-hidden="true"></i>
+                        Billing</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">
+                        Insurance &amp; cost questions
+                      </h3>
+                      <p class="resources__item__sub">
+                        How to read your estimate, when copays are collected,
+                        out-of-network options, and how to reach our financial
+                        counselors if a bill or EOB does not match what you
+                        expected.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+                <li data-tab-line>
+                  <article class="resources__item">
+                    <div class="resources__item__meta">
+                      <span
+                        class="resources__item__icon"
+                        aria-hidden="true"
+                        ><i class="ri-calendar-check-line"></i
+                      ></span>
+                      <span class="service__badge service__badge--sky"
+                        ><i class="ri-map-pin-line" aria-hidden="true"></i>
+                        Visit</span
+                      >
+                    </div>
+                    <div class="resources__item__body">
+                      <h3 class="resources__item__title">
+                        Day-of visit checklist
+                      </h3>
+                      <p class="resources__item__sub">
+                        Parking and entrance maps, arrival windows, what happens
+                        at check-in, typical visit length by appointment type,
+                        and how to request accommodations or interpreter
+                        services ahead of time.
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="resources__col resources__col--visual">
+            <figure class="resources__figure section-media-frame">
+              <img
+                class="safe-img resources__photo"
+                data-safe-src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80"
+                src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80"
+                alt="Clinician reviewing diagnostics in a bright laboratory"
+                width="720"
+                height="540"
+                loading="lazy"
+              />
+            </figure>
+            <p class="resources__caption">
+              <span class="resources__caption__inner">
+                <i class="ri-microscope-line" aria-hidden="true"></i>
+                <span class="resources__caption__text"
+                  >Behind-the-scenes accuracy you can read about—and access—from
+                  home.</span
+                >
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="contact-hero"
+        id="contact"
+        aria-labelledby="contact-hero-title"
+      >
+        <div class="contact-hero__media">
+          <div class="contact-hero__media-bg">
+            <img
+              class="safe-img contact-hero__photo"
+              data-safe-src="/public/assets/header.jpg"
+              src="/public/assets/header.jpg"
+              alt="Welcoming clinic reception and care environment where patients are greeted for visits and follow-ups."
+              width="1920"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="contact-hero__veil" aria-hidden="true"></div>
+            <div class="contact-hero__fade" aria-hidden="true"></div>
+          </div>
+          <div class="contact-hero__frame max-w-9xl">
+            <div class="contact-hero__head">
+              <p class="contact-hero__eyebrow">
+                <i class="ri-heart-pulse-line" aria-hidden="true"></i>
+                We’re here for you
+              </p>
+              <h2 id="contact-hero-title" class="contact-hero__title">
+                Visit or reach out
+              </h2>
+              <p class="contact-hero__subtitle">
+                Your health, our ongoing commitment
+              </p>
+              <p class="contact-hero__slogan">
+                From same-day questions to follow-up after a specialist visit—we
+                answer clearly, move quickly, and keep your care plan easy to
+                follow.
+              </p>
+            </div>
+
+            <div class="contact-hero__details" data-reveal-stagger="80">
+              <div class="contact-hero__detail">
+                <span class="contact-hero__detail-icon" aria-hidden="true"
+                  ><i class="ri-map-pin-2-line"></i
+                ></span>
+                <div class="contact-hero__detail-body">
+                  <h3 class="contact-hero__detail-label">Address</h3>
+                  <p class="contact-hero__detail-text">
+                    123 London Bridge Street<br />London, UK
+                  </p>
+                </div>
+              </div>
+              <div class="contact-hero__detail">
+                <span class="contact-hero__detail-icon" aria-hidden="true"
+                  ><i class="ri-mail-line"></i
+                ></span>
+                <div class="contact-hero__detail-body">
+                  <h3 class="contact-hero__detail-label">Email</h3>
+                  <p class="contact-hero__detail-text">
+                    <a href="mailto:support@care.com">support@care.com</a>
+                  </p>
+                </div>
+              </div>
+              <div class="contact-hero__detail">
+                <span class="contact-hero__detail-icon" aria-hidden="true"
+                  ><i class="ri-phone-line"></i
+                ></span>
+                <div class="contact-hero__detail-body">
+                  <h3 class="contact-hero__detail-label">Phone</h3>
+                  <p class="contact-hero__detail-text">
+                    <a href="tel:+0123456789">(+012) 3456 789</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-hero__cta-wrap" data-reveal-stagger="100">
+              <p class="contact-hero__cta-line">
+                Prefer a conversation first? Book a short call—no pressure, just
+                answers.
+              </p>
+              <div class="contact-hero__cta-actions">
+                <div class="cta-shine-wrap cta-shine-wrap--pill">
+                  <button
+                    type="button"
+                    class="btn btn--primary btn-ripple cta-shine-button contact-hero__cta-btn"
+                  >
+                    Schedule a call
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="max-w-9xl footer__container" data-reveal-stagger="70">
+        <div class="footer__col">
+          <h2 class="footer__brand">
+            Health<span class="nav__logo-accent">Care</span>
+          </h2>
+          <p>
+            We are honored to be part of your healthcare journey and committed
+            to compassionate, personalized care every step of the way.
+          </p>
+          <p>
+            Trust us with your health, and let us work together toward the best
+            outcomes for you and your loved ones.
+          </p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">About us</h3>
+          <p><a href="/" data-spa-link>Home</a></p>
+          <p><a href="/about" data-spa-link>About us</a></p>
+          <p>Work with us</p>
+          <p>Our blog</p>
+          <p>Terms &amp; conditions</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">Services</h3>
+          <p>Search terms</p>
+          <p>Advanced search</p>
+          <p>Privacy policy</p>
+          <p>Suppliers</p>
+          <p>Our stores</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">Contact us</h3>
+          <p>
+            <i class="ri-map-pin-2-fill" aria-hidden="true"></i> 123, London
+            Bridge Street, London
+          </p>
+          <p>
+            <i class="ri-mail-fill" aria-hidden="true"></i> support@care.com
+          </p>
+          <p>
+            <i class="ri-phone-fill" aria-hidden="true"></i> (+012) 3456 789
+          </p>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <div class="max-w-9xl footer__bar__content">
+          <p>&copy; <span id="footer-year"></span>. All rights reserved.</p>
+          <div class="footer__socials" aria-label="Social">
+            <span><i class="ri-instagram-line" aria-hidden="true"></i></span>
+            <span><i class="ri-facebook-fill" aria-hidden="true"></i></span>
+            <span><i class="ri-twitter-fill" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog
+      class="service-modal"
+      data-service-modal
+      aria-labelledby="service-modal-title"
+    >
+      <div class="service-modal__outer">
+        <div class="service-modal__panel">
+          <button
+            type="button"
+            class="service-modal__close btn-ripple"
+            data-service-modal-close
+            aria-label="Close"
+          >
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+          <div class="service-modal__grid">
+            <div class="service-modal__media">
+              <img
+                class="service-modal__img"
+                data-service-modal-img
+                alt=""
+                width="1200"
+                height="800"
+                decoding="async"
+              />
+            </div>
+            <div class="service-modal__body">
+              <div class="service-modal__meta">
+                <span
+                  class="service-modal__icon-wrap"
+                  data-service-modal-icon
+                  aria-hidden="true"
+                ></span>
+                <span class="service__badge" data-service-modal-badge></span>
+              </div>
+              <h2 id="service-modal-title" data-service-modal-title></h2>
+              <p class="service-modal__lead" data-service-modal-short></p>
+              <p class="service-modal__detail" data-service-modal-detail></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- App entry: see js/main.js and README — ES modules require a local HTTP server (not file://). -->
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
